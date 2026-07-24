@@ -28,6 +28,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Reliquary",
+      "encounter": "Two chests by the Torment quest items hold the Key of Strength and Key of Devotion; use them on the vault near the waypoint for the Vault Hoard.",
+      "reward": "Rare/unique gear",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

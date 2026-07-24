@@ -38,6 +38,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "Chamber of Sins Level 2",
+      "encounter": "At the end of the Labyrinth Trial, hit the switch past the Trial of Ascendancy plaque to open a hidden room with a Hidden Gem chest.",
+      "reward": "Quality gem",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

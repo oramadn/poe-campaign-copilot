@@ -55,6 +55,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Caverns",
+      "encounter": "Click the two pillars in the rubble room roughly mid-way across the pyramid's base floor to open a hidden room with a crafting recipe.",
+      "reward": "Crafting recipe",
+      "repeatable": true,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

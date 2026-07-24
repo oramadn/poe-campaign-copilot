@@ -16,6 +16,7 @@ function model(overrides: Partial<UiModel["overlay"]> = {}, extra: Partial<UiMod
       off_route_zone: null,
       layout_images: [{ file: "a.png", stale: false }],
       layout_notes: [{ text: "Follow the right wall.", stale: false }],
+      landmarks: [],
       steps_in_zone: ["Get waypoint", "➞ The Mud Flats"],
       sub_hints: ["Go ↗"],
       primary: "Get waypoint",
@@ -98,6 +99,34 @@ describe("FilmstripBar", () => {
     renderBar({ model: m });
     expect(screen.getByText(/outdated/i)).toBeInTheDocument();
     expect(screen.getByText("Old info.")).toHaveClass("stale");
+  });
+
+  it("renders campaign landmarks with reward tag and repeat marker", () => {
+    renderBar({
+      model: model({
+        landmarks: [
+          {
+            name: "The Upper Prison",
+            encounter: "Switch opens a hidden room with a Chemist's Strongbox.",
+            reward: "Flasks",
+            repeatable: false,
+            stale: false,
+          },
+          {
+            name: "The Caverns",
+            encounter: "Click the two pillars to open a hidden room.",
+            reward: "Crafting recipe",
+            repeatable: true,
+            stale: false,
+          },
+        ],
+      }),
+    });
+    expect(screen.getByText("Landmarks")).toBeInTheDocument();
+    expect(screen.getByText("The Upper Prison")).toBeInTheDocument();
+    expect(screen.getByText("Flasks")).toBeInTheDocument();
+    // Repeatable landmark shows the recycle marker via a titled span.
+    expect(screen.getByTitle("Repeatable")).toBeInTheDocument();
   });
 
   it("renders campaign complete state", () => {

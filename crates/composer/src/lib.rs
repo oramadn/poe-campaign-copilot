@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 use content::game_data::AreaMap;
-use content::layouts::{AuditStatus, LayoutEntry};
+use content::layouts::{Audit, AuditStatus, LayoutEntry};
 use route_engine::{LocationStatus, RouteEngine};
 use serde::Serialize;
 use task_engine::TaskEngine;
@@ -15,6 +15,17 @@ pub mod render;
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct NoteView {
     pub text: String,
+    pub stale: bool,
+}
+
+/// A display-ready campaign landmark for the active zone. `stale` mirrors
+/// the landmark's audit status (`Outdated`), exactly like `NoteView`.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct LandmarkView {
+    pub name: String,
+    pub encounter: String,
+    pub reward: Option<String>,
+    pub repeatable: bool,
     pub stale: bool,
 }
 
@@ -45,6 +56,8 @@ pub struct OverlayModel {
     /// content pack's flat `assets/` directory.
     pub layout_images: Vec<ImageView>,
     pub layout_notes: Vec<NoteView>,
+    /// Optional leveling detours for the active zone (see `LandmarkView`).
+    pub landmarks: Vec<LandmarkView>,
     pub steps_in_zone: Vec<String>,
     /// Rendered `#sub` hint lines for the active group's steps.
     pub sub_hints: Vec<String>,
@@ -78,29 +91,50 @@ pub fn layouts_by_area(entries: Vec<LayoutEntry>) -> BTreeMap<String, LayoutEntr
         .collect()
 }
 
-/// Map a layout entry's descriptions + notes to display-ready `NoteView`s,
-/// per the audit-status rules: `Corrected` uses the correction text (or the
-/// original if no correction is recorded) and is not stale; `Outdated` uses
-/// the original text and IS stale; `Unaudited`/`Verified` use the original
-/// text and are not stale.
+/// Map a layout entry's descriptions + notes to display-ready `NoteView`s
+/// (see `resolve_audit` for the audit-status rules).
 fn note_views(entry: &LayoutEntry) -> Vec<NoteView> {
     entry
         .descriptions
         .iter()
         .chain(entry.notes.iter())
         .map(|item| {
-            let (text, stale) = match item.audit.status {
-                AuditStatus::Corrected => (
-                    item.audit
-                        .correction
-                        .clone()
-                        .unwrap_or_else(|| item.text.clone()),
-                    false,
-                ),
-                AuditStatus::Outdated => (item.text.clone(), true),
-                AuditStatus::Unaudited | AuditStatus::Verified => (item.text.clone(), false),
-            };
+            let (text, stale) = resolve_audit(&item.text, &item.audit);
             NoteView { text, stale }
+        })
+        .collect()
+}
+
+/// Resolve an audited text field to (display text, stale) per the same
+/// rules as `note_views`: `Corrected` swaps in the correction and is not
+/// stale, `Outdated` keeps the original and IS stale, everything else keeps
+/// the original and is not stale.
+fn resolve_audit(text: &str, audit: &Audit) -> (String, bool) {
+    match audit.status {
+        AuditStatus::Corrected => (
+            audit.correction.clone().unwrap_or_else(|| text.to_string()),
+            false,
+        ),
+        AuditStatus::Outdated => (text.to_string(), true),
+        AuditStatus::Unaudited | AuditStatus::Verified => (text.to_string(), false),
+    }
+}
+
+/// Map a layout entry's landmarks to display-ready `LandmarkView`s, applying
+/// the audit rules to the `encounter` text.
+fn landmark_views(entry: &LayoutEntry) -> Vec<LandmarkView> {
+    entry
+        .landmarks
+        .iter()
+        .map(|l| {
+            let (encounter, stale) = resolve_audit(&l.encounter, &l.audit);
+            LandmarkView {
+                name: l.name.clone(),
+                encounter,
+                reward: l.reward.clone(),
+                repeatable: l.repeatable,
+                stale,
+            }
         })
         .collect()
 }
@@ -155,6 +189,7 @@ pub fn compose(
         })
         .unwrap_or_default();
     let layout_notes = layout_entry.map(note_views).unwrap_or_default();
+    let landmarks = layout_entry.map(landmark_views).unwrap_or_default();
 
     let steps_in_zone: Vec<String> = engine
         .focus_steps()
@@ -213,6 +248,7 @@ pub fn compose(
         off_route_zone,
         layout_images,
         layout_notes,
+        landmarks,
         steps_in_zone,
         sub_hints,
         primary,
@@ -309,6 +345,32 @@ mod tests {
         assert!(m.town_reminders.is_empty(), "not in town");
         assert_eq!(m.location_status, "on_track");
         assert_eq!(m.groups_behind, 0);
+    }
+
+    #[test]
+    fn surfaces_campaign_landmarks_for_a_zone_that_has_them() {
+        let (mut engine, tasks, layouts, areas) = fixture();
+        engine.on_area_entered("1_1_town", true);
+        // The Upper Prison (1_1_7_2) carries a Chemist's Strongbox landmark.
+        engine.on_area_entered("1_1_7_2", true);
+
+        let m = compose(&engine, &tasks, &layouts, &areas, None);
+        assert_eq!(m.area_id, "1_1_7_2");
+        assert!(
+            !m.landmarks.is_empty(),
+            "The Upper Prison has a campaign landmark"
+        );
+        let strongbox = m
+            .landmarks
+            .iter()
+            .find(|l| l.name.contains("Upper Prison"))
+            .expect("landmark named for the zone");
+        assert!(!strongbox.stale, "authored unaudited, not stale");
+        // The Coast, by contrast, has no landmarks authored.
+        engine.on_area_entered("1_1_2", false);
+        let coast = compose(&engine, &tasks, &layouts, &areas, None);
+        assert_eq!(coast.area_id, "1_1_2");
+        assert!(coast.landmarks.is_empty());
     }
 
     /// Drives the engine into a behind detour (forward jump that skips a
@@ -455,6 +517,7 @@ mod tests {
         assert!(m.route_complete);
         assert!(!m.is_town);
         assert!(m.layout_images.is_empty());
+        assert!(m.landmarks.is_empty());
         assert!(m.steps_in_zone.is_empty());
         assert_eq!(m.location_status, "on_track");
         assert_eq!(m.groups_behind, 0);

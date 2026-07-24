@@ -37,6 +37,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Climb",
+      "encounter": "A Legion Monolith spawns near Lioneye's Standard (always Karui vs Eternal Empire). Break it for an early burst of XP and loot.",
+      "reward": "Legion XP & loot",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

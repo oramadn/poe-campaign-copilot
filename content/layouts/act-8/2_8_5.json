@@ -37,6 +37,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Bath House",
+      "encounter": "A Private Chamber behind a breakable wall in a corner holds a chest with 2-3 Orbs of Scouring.",
+      "reward": "Orb of Scouring x2-3",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

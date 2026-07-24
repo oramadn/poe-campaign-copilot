@@ -28,6 +28,20 @@
     }
   ],
   "images": [],
+  "landmarks": [
+    {
+      "name": "The Grand Promenade",
+      "encounter": "A locked room marked by a Solaris/Lunaris mural; activate the pressure plate in each of the Solaris and Lunaris Temples to open the 'Twilight's End' chest.",
+      "reward": "Unique item",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

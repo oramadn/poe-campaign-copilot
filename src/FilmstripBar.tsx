@@ -156,6 +156,28 @@ export function FilmstripBar({
             </ul>
           )}
 
+          {overlay.landmarks.length > 0 && (
+            <div className="landmarks">
+              <div className="landmarks-title">Landmarks</div>
+              <ul className="landmarks-list">
+                {overlay.landmarks.map((lm, i) => (
+                  <li key={i} className={lm.stale ? "landmark stale" : "landmark"}>
+                    <span className="landmark-name">
+                      {lm.name}
+                      {lm.repeatable && (
+                        <span className="landmark-repeat" title="Repeatable">
+                          &#128260;
+                        </span>
+                      )}
+                    </span>
+                    <span className="landmark-encounter">{lm.encounter}</span>
+                    {lm.reward && <span className="landmark-reward">{lm.reward}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="text-block">
             <div className="primary">{overlay.primary}</div>
             {overlay.steps_in_zone.length > 1 && (

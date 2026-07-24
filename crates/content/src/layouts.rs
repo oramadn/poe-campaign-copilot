@@ -44,6 +44,24 @@ pub struct AuditedImage {
     pub audit: Audit,
 }
 
+/// An optional "campaign landmark" — a special area or object in the zone
+/// that's worth a short detour while leveling (a flask/gem/jewel drop, a
+/// crafting recipe, a free Vaal Orb, etc). Sourced from the community
+/// Guide:Campaign_landmarks list, filtered to leveling-relevant entries.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Landmark {
+    pub name: String,
+    pub encounter: String,
+    /// Short reward tag, e.g. "Quicksilver Flask". `None` when the reward
+    /// doesn't compress to a phrase.
+    #[serde(default)]
+    pub reward: Option<String>,
+    /// Repeatable on re-entry (the wiki's 🔄).
+    #[serde(default)]
+    pub repeatable: bool,
+    pub audit: Audit,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct LayoutSource {
     pub document: String,
@@ -60,6 +78,11 @@ pub struct LayoutEntry {
     pub descriptions: Vec<AuditedText>,
     pub notes: Vec<AuditedText>,
     pub images: Vec<AuditedImage>,
+    /// Optional campaign landmarks in this zone. Defaults to empty so the
+    /// ~130 pre-existing layout files (authored before this field) parse
+    /// unchanged.
+    #[serde(default)]
+    pub landmarks: Vec<Landmark>,
     pub source: LayoutSource,
 }
 

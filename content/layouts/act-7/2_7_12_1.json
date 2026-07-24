@@ -28,6 +28,20 @@
     }
   ],
   "images": [],
+  "landmarks": [
+    {
+      "name": "The Temple of Decay Level 1",
+      "encounter": "On the first floor, take the central side passage to a red-lit room with three containers of corrupted gear (rare weapon, rare armour, unique weapon).",
+      "reward": "Corrupted gear",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

@@ -46,6 +46,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Tunnel",
+      "encounter": "A switch on the wall in a corner near the end of the Labyrinth Trial opens a hidden tunnel.",
+      "reward": "Transfigured gem",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

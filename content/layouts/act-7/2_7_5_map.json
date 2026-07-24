@@ -28,6 +28,20 @@
     }
   ],
   "images": [],
+  "landmarks": [
+    {
+      "name": "Maligaro's Sanctum",
+      "encounter": "The second island holds a 'Flesh Cradle' chest.",
+      "reward": "Rare ring",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

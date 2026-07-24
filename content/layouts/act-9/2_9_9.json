@@ -28,6 +28,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Refinery",
+      "encounter": "Click the interactable grate to enter a Heist-like underground bunker with a small room of enemies and a crafting recipe.",
+      "reward": "Crafting recipe",
+      "repeatable": true,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

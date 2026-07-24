@@ -28,6 +28,20 @@
     }
   ],
   "images": [],
+  "landmarks": [
+    {
+      "name": "The Ossuary",
+      "encounter": "Just inside the Labyrinth Trial, hit the switch on the wall before the zig-zag walls to open a hidden passage opposite with a Hidden Gem chest.",
+      "reward": "Facetor's Lens (10M XP)",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

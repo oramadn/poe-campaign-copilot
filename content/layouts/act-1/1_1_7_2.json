@@ -64,6 +64,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Upper Prison",
+      "encounter": "A switch on the column in the hallway with the crucified skeleton opens a hidden room holding a Chemist's Strongbox.",
+      "reward": "Flasks",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

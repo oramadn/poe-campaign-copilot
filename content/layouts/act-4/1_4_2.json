@@ -46,6 +46,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Dried Lake",
+      "encounter": "A Legion Monolith stands next to the Nightwane, with increased duration and always at least the Eternal faction.",
+      "reward": "Legion XP & loot",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

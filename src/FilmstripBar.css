@@ -237,6 +237,63 @@ body,
   opacity: 0.7;
 }
 
+.landmarks {
+  margin: 4px 0 2px;
+  padding-left: 6px;
+  border-left: 2px solid rgba(213, 168, 87, 0.55);
+}
+
+.landmarks-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d5a857;
+}
+
+.landmarks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landmarks-list li.landmark {
+  font-size: 11px;
+  color: #c9cfda;
+  margin-top: 2px;
+}
+
+.landmark-name {
+  font-weight: 700;
+  color: #e8c477;
+}
+
+.landmark-repeat {
+  margin-left: 4px;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.landmark-encounter {
+  margin-left: 4px;
+}
+
+.landmark-reward {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #1c1408;
+  background: #d5a857;
+  white-space: nowrap;
+}
+
+.landmarks-list li.landmark.stale {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
 .text-block .primary {
   font-weight: 700;
   font-size: 13px;

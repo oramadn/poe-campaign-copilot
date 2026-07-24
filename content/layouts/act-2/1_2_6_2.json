@@ -28,6 +28,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "Chamber of Sins Level 2",
+      "encounter": "Contains a side room holding several random level-1 skill gems.",
+      "reward": "Skill gems",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

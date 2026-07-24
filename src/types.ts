@@ -15,6 +15,14 @@ export interface UiImage {
   data_url: string;
 }
 
+export interface LandmarkView {
+  name: string;
+  encounter: string;
+  reward: string | null;
+  repeatable: boolean;
+  stale: boolean;
+}
+
 export interface OverlayModel {
   zone_name: string;
   area_id: string;
@@ -22,6 +30,7 @@ export interface OverlayModel {
   off_route_zone: string | null;
   layout_images: { file: string; stale: boolean }[];
   layout_notes: NoteView[];
+  landmarks: LandmarkView[];
   steps_in_zone: string[];
   sub_hints: string[];
   primary: string;

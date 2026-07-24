@@ -55,6 +55,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Belly of the Beast Level 1",
+      "encounter": "A Cankerous Sore holds the unique Heart of Corruption, which drops a random Vaal skill gem.",
+      "reward": "Vaal skill gem",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

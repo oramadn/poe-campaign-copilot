@@ -46,6 +46,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Flooded Depths",
+      "encounter": "The Dweller of the Deep is trapped by a tier-1 Essence Monolith; a boat found past it ferries you near the far exit of The Submerged Passage.",
+      "reward": "Essence",
+      "repeatable": true,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",
