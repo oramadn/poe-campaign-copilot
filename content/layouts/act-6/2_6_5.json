@@ -28,6 +28,20 @@
       }
     }
   ],
+  "landmarks": [
+    {
+      "name": "The Karui Fortress",
+      "encounter": "A small island in the centre, reached by a red totem bridge, holds a pack of Tukohama tribe monsters (Trial of the Ancestors). Drops 1-2 random tattoos the first time they are killed.",
+      "reward": "Tattoos",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

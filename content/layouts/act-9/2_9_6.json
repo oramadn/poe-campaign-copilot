@@ -28,6 +28,20 @@
     }
   ],
   "images": [],
+  "landmarks": [
+    {
+      "name": "The Boiling Lake",
+      "encounter": "In the corner opposite the Gorgon near the entrance, two Sulphuric Fossilised Remains drop 2 random fossils.",
+      "reward": "Fossils",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
   "source": {
     "document": "PoE Map Layouts community compilation (poelayouts.docx)",
     "images_author": "Engineering Eternity",

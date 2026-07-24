@@ -1,0 +1,28 @@
+{
+  "area_id": "2_6_3",
+  "act": 6,
+  "display_name": "The Tidal Island",
+  "docx_headings": [],
+  "descriptions": [],
+  "notes": [],
+  "images": [],
+  "landmarks": [
+    {
+      "name": "The Tidal Island",
+      "encounter": "Several piles of treasure sit in the water near Riptide; they drop stacks of Gold, useful for early passive respecs.",
+      "reward": "Gold",
+      "repeatable": false,
+      "audit": {
+        "status": "unaudited",
+        "first_verified_patch": null,
+        "last_verified_patch": null,
+        "correction": null
+      }
+    }
+  ],
+  "source": {
+    "document": "poewiki Guide:Campaign_landmarks",
+    "images_author": "",
+    "notes_author": "community wiki"
+  }
+}

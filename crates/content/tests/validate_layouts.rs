@@ -28,8 +28,8 @@ fn all_layout_entries_are_valid() {
             e.area_id
         );
         assert!(
-            !e.notes.is_empty() || !e.descriptions.is_empty(),
-            "{}: entry has no text at all",
+            !e.notes.is_empty() || !e.descriptions.is_empty() || !e.landmarks.is_empty(),
+            "{}: entry has no content at all (no notes, descriptions, or landmarks)",
             e.area_id
         );
         // Content is audited zone-by-zone (see the audit metadata in each
